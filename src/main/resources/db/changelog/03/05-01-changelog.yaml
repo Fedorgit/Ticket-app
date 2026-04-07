@@ -1,0 +1,989 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1772704806480-1
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createSequence:
+            incrementBy: 1
+            sequenceName: customer_order_id_seq
+            startValue: 1
+  - changeSet:
+      id: 1772704806480-2
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createSequence:
+            incrementBy: 1
+            sequenceName: event_seat_id_seq
+            startValue: 1
+  - changeSet:
+      id: 1772704806480-3
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createSequence:
+            incrementBy: 1
+            sequenceName: organization_user_id_seq
+            startValue: 1
+  - changeSet:
+      id: 1772704806480-4
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createSequence:
+            incrementBy: 1
+            sequenceName: payment_id_seq
+            startValue: 1
+  - changeSet:
+      id: 1772704806480-5
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createSequence:
+            incrementBy: 1
+            sequenceName: place_id_seq
+            startValue: 1
+  - changeSet:
+      id: 1772704806480-6
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createSequence:
+            incrementBy: 1
+            sequenceName: place_seat_id_seq
+            startValue: 1
+  - changeSet:
+      id: 1772704806480-7
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createSequence:
+            incrementBy: 1
+            sequenceName: reservation_id_seq
+            startValue: 1
+  - changeSet:
+      id: 1772704806480-8
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createSequence:
+            incrementBy: 1
+            sequenceName: seat_category_id_seq
+            startValue: 1
+  - changeSet:
+      id: 1772704806480-9
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: app_user_pkey
+                  name: id
+                  type: char(36)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: first_name
+                  type: VARCHAR(50)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: last_name
+                  type: VARCHAR(50)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: birth_day
+                  type: date
+              - column:
+                  constraints:
+                    nullable: false
+                  name: email
+                  type: VARCHAR(255)
+              - column:
+                  name: phone
+                  type: VARCHAR(20)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: role_id
+                  type: INT
+              - column:
+                  constraints:
+                    nullable: false
+                  defaultValueComputed: now()
+                  name: created_at
+                  type: timestamp
+            tableName: app_user
+  - changeSet:
+      id: 1772704806480-10
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  autoIncrement: true
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: customer_order_pkey
+                  name: id
+                  type: BIGINT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: user_id
+                  type: char(36)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: reservation_id
+                  type: BIGINT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: status_id
+                  type: SMALLINT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: total_amount
+                  type: NUMBER(10, 2)
+              - column:
+                  constraints:
+                    nullable: false
+                  defaultValue: BYN
+                  name: currency
+                  type: CHAR(3)
+              - column:
+                  constraints:
+                    nullable: false
+                  defaultValueComputed: now()
+                  name: created_at
+                  type: timestamp
+              - column:
+                  constraints:
+                    nullable: false
+                  name: expires_at
+                  type: timestamp
+            tableName: customer_order
+  - changeSet:
+      id: 1772704806480-11
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: event_pkey
+                  name: id
+                  type: char(36)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: name
+                  type: VARCHAR(100)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: organizer_id
+                  type: char(36)
+              - column:
+                  name: organization_id
+                  type: char(36)
+              - column:
+                  name: image_ref
+                  type: VARCHAR(255)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: begin_date
+                  type: timestamp
+              - column:
+                  constraints:
+                    nullable: false
+                  name: end_date
+                  type: timestamp
+              - column:
+                  name: sales_start
+                  type: timestamp
+              - column:
+                  name: sales_end
+                  type: timestamp
+              - column:
+                  constraints:
+                    nullable: false
+                  name: status_id
+                  type: SMALLINT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: place_id
+                  type: INT
+            tableName: event
+  - changeSet:
+      id: 1772704806480-12
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  autoIncrement: true
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: event_seat_pkey
+                  name: id
+                  type: BIGINT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: event_id
+                  type: char(36)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: seat_id
+                  type: INT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: ticket_type_id
+                  type: SMALLINT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: price
+                  type: NUMBER(10, 2)
+              - column:
+                  constraints:
+                    nullable: false
+                  defaultValue: BYN
+                  name: currency
+                  type: CHAR(3)
+            tableName: event_seat
+  - changeSet:
+      id: 1772704806480-13
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: event_status_pkey
+                  name: id
+                  type: SMALLINT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: name
+                  type: VARCHAR(50)
+            tableName: event_status
+  - changeSet:
+      id: 1772704806480-14
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: order_status_pkey
+                  name: id
+                  type: SMALLINT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: name
+                  type: VARCHAR(50)
+            tableName: order_status
+  - changeSet:
+      id: 1772704806480-15
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: organization_pkey
+                  name: id
+                  type: char(36)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: name
+                  type: VARCHAR(100)
+              - column:
+                  name: description
+                  type: VARCHAR(1000)
+              - column:
+                  constraints:
+                    nullable: false
+                  defaultValueComputed: now()
+                  name: created_at
+                  type: timestamp
+            tableName: organization
+  - changeSet:
+      id: 1772704806480-16
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  autoIncrement: true
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: organization_user_pkey
+                  name: id
+                  type: BIGINT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: organization_id
+                  type: char(36)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: user_id
+                  type: char(36)
+            tableName: organization_user
+  - changeSet:
+      id: 1772704806480-17
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  autoIncrement: true
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: payment_pkey
+                  name: id
+                  type: BIGINT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: order_id
+                  type: BIGINT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: status_id
+                  type: SMALLINT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: amount
+                  type: NUMBER(10, 2)
+              - column:
+                  constraints:
+                    nullable: false
+                  defaultValue: BYN
+                  name: currency
+                  type: CHAR(3)
+              - column:
+                  name: provider
+                  type: VARCHAR(50)
+              - column:
+                  name: provider_ref
+                  type: VARCHAR(255)
+              - column:
+                  constraints:
+                    nullable: false
+                  defaultValueComputed: now()
+                  name: created_at
+                  type: timestamp
+              - column:
+                  constraints:
+                    nullable: false
+                  defaultValueComputed: now()
+                  name: updated_at
+                  type: timestamp
+            tableName: payment
+  - changeSet:
+      id: 1772704806480-18
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: payment_status_pkey
+                  name: id
+                  type: SMALLINT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: name
+                  type: VARCHAR(50)
+            tableName: payment_status
+  - changeSet:
+      id: 1772704806480-19
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  autoIncrement: true
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: place_pkey
+                  name: id
+                  type: INT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: name
+                  type: VARCHAR(200)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: city
+                  type: VARCHAR(100)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: street
+                  type: VARCHAR(100)
+              - column:
+                  name: building
+                  type: VARCHAR(20)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: schema_ref
+                  type: VARCHAR(255)
+            tableName: place
+  - changeSet:
+      id: 1772704806480-20
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  autoIncrement: true
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: place_seat_pkey
+                  name: id
+                  type: INT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: place_id
+                  type: INT
+              - column:
+                  name: category_id
+                  type: INT
+              - column:
+                  name: section
+                  type: VARCHAR(50)
+              - column:
+                  name: row_number
+                  type: VARCHAR(10)
+              - column:
+                  name: seat_number
+                  type: VARCHAR(10)
+            tableName: place_seat
+  - changeSet:
+      id: 1772704806480-21
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  autoIncrement: true
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: reservation_pkey
+                  name: id
+                  type: BIGINT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: user_id
+                  type: char(36)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: event_seat_id
+                  type: BIGINT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: status_id
+                  type: SMALLINT
+              - column:
+                  constraints:
+                    nullable: false
+                  defaultValueComputed: now()
+                  name: created_at
+                  type: timestamp
+              - column:
+                  constraints:
+                    nullable: false
+                  name: expires_at
+                  type: timestamp
+            tableName: reservation
+  - changeSet:
+      id: 1772704806480-22
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: reservation_status_pkey
+                  name: id
+                  type: SMALLINT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: name
+                  type: VARCHAR(50)
+            tableName: reservation_status
+  - changeSet:
+      id: 1772704806480-23
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: role_pkey
+                  name: id
+                  type: INT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: name
+                  type: VARCHAR(50)
+            tableName: role
+  - changeSet:
+      id: 1772704806480-24
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  autoIncrement: true
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: seat_category_pkey
+                  name: id
+                  type: INT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: name
+                  type: VARCHAR(50)
+            tableName: seat_category
+  - changeSet:
+      id: 1772704806480-25
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: ticket_pkey
+                  defaultValueComputed: gen_random_uuid()
+                  name: id
+                  type: char(36)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: order_id
+                  type: BIGINT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: event_seat_id
+                  type: BIGINT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: user_id
+                  type: char(36)
+              - column:
+                  constraints:
+                    nullable: false
+                  defaultValueComputed: now()
+                  name: issued_at
+                  type: timestamp
+              - column:
+                  constraints:
+                    nullable: false
+                  defaultValueBoolean: false
+                  name: is_used
+                  type: BOOLEAN
+              - column:
+                  name: used_at
+                  type: timestamp
+            tableName: ticket
+  - changeSet:
+      id: 1772704806480-26
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: ticket_type_pkey
+                  name: id
+                  type: SMALLINT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: name
+                  type: VARCHAR(50)
+            tableName: ticket_type
+  - changeSet:
+      id: 1772704806480-27
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addUniqueConstraint:
+            columnNames: email
+            constraintName: app_user_email_key
+            tableName: app_user
+  - changeSet:
+      id: 1772704806480-28
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addUniqueConstraint:
+            columnNames: event_id, seat_id
+            constraintName: event_seat_event_id_seat_id_key
+            tableName: event_seat
+  - changeSet:
+      id: 1772704806480-29
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addUniqueConstraint:
+            columnNames: organization_id, user_id
+            constraintName: organization_user_organization_id_user_id_key
+            tableName: organization_user
+  - changeSet:
+      id: 1772704806480-30
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: role_id
+            baseTableName: app_user
+            constraintName: app_user_role_id_fkey
+            onDelete: NO ACTION
+            referencedColumnNames: id
+            referencedTableName: role
+  - changeSet:
+      id: 1772704806480-31
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: reservation_id
+            baseTableName: customer_order
+            constraintName: customer_order_reservation_id_fkey
+            onDelete: NO ACTION
+            referencedColumnNames: id
+            referencedTableName: reservation
+  - changeSet:
+      id: 1772704806480-32
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: status_id
+            baseTableName: customer_order
+            constraintName: customer_order_status_id_fkey
+            onDelete: NO ACTION
+            referencedColumnNames: id
+            referencedTableName: order_status
+  - changeSet:
+      id: 1772704806480-33
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: user_id
+            baseTableName: customer_order
+            constraintName: customer_order_user_id_fkey
+            onDelete: NO ACTION
+            referencedColumnNames: id
+            referencedTableName: app_user
+  - changeSet:
+      id: 1772704806480-34
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: organization_id
+            baseTableName: event
+            constraintName: event_organization_id_fkey
+            onDelete: NO ACTION
+            referencedColumnNames: id
+            referencedTableName: organization
+  - changeSet:
+      id: 1772704806480-35
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: organizer_id
+            baseTableName: event
+            constraintName: event_organizer_id_fkey
+            onDelete: NO ACTION
+            referencedColumnNames: id
+            referencedTableName: app_user
+  - changeSet:
+      id: 1772704806480-36
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: place_id
+            baseTableName: event
+            constraintName: event_place_id_fkey
+            onDelete: NO ACTION
+            referencedColumnNames: id
+            referencedTableName: place
+  - changeSet:
+      id: 1772704806480-37
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: event_id
+            baseTableName: event_seat
+            constraintName: event_seat_event_id_fkey
+            onDelete: NO ACTION
+            referencedColumnNames: id
+            referencedTableName: event
+  - changeSet:
+      id: 1772704806480-38
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: seat_id
+            baseTableName: event_seat
+            constraintName: event_seat_seat_id_fkey
+            onDelete: NO ACTION
+            referencedColumnNames: id
+            referencedTableName: place_seat
+  - changeSet:
+      id: 1772704806480-39
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: ticket_type_id
+            baseTableName: event_seat
+            constraintName: event_seat_ticket_type_id_fkey
+            onDelete: NO ACTION
+            referencedColumnNames: id
+            referencedTableName: ticket_type
+  - changeSet:
+      id: 1772704806480-40
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: status_id
+            baseTableName: event
+            constraintName: event_status_id_fkey
+            onDelete: NO ACTION
+            referencedColumnNames: id
+            referencedTableName: event_status
+  - changeSet:
+      id: 1772704806480-41
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: organization_id
+            baseTableName: organization_user
+            constraintName: organization_user_organization_id_fkey
+            onDelete: NO ACTION
+            referencedColumnNames: id
+            referencedTableName: organization
+  - changeSet:
+      id: 1772704806480-42
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: user_id
+            baseTableName: organization_user
+            constraintName: organization_user_user_id_fkey
+            onDelete: NO ACTION
+            referencedColumnNames: id
+            referencedTableName: app_user
+  - changeSet:
+      id: 1772704806480-43
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: order_id
+            baseTableName: payment
+            constraintName: payment_order_id_fkey
+            onDelete: NO ACTION
+            referencedColumnNames: id
+            referencedTableName: customer_order
+  - changeSet:
+      id: 1772704806480-44
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: status_id
+            baseTableName: payment
+            constraintName: payment_status_id_fkey
+            onDelete: NO ACTION
+            referencedColumnNames: id
+            referencedTableName: payment_status
+  - changeSet:
+      id: 1772704806480-45
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: category_id
+            baseTableName: place_seat
+            constraintName: place_seat_category_id_fkey
+            onDelete: NO ACTION
+            referencedColumnNames: id
+            referencedTableName: seat_category
+  - changeSet:
+      id: 1772704806480-46
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: place_id
+            baseTableName: place_seat
+            constraintName: place_seat_place_id_fkey
+            onDelete: NO ACTION
+            referencedColumnNames: id
+            referencedTableName: place
+  - changeSet:
+      id: 1772704806480-47
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: event_seat_id
+            baseTableName: reservation
+            constraintName: reservation_event_seat_id_fkey
+            onDelete: NO ACTION
+            referencedColumnNames: id
+            referencedTableName: event_seat
+  - changeSet:
+      id: 1772704806480-48
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: status_id
+            baseTableName: reservation
+            constraintName: reservation_status_id_fkey
+            onDelete: NO ACTION
+            referencedColumnNames: id
+            referencedTableName: reservation_status
+  - changeSet:
+      id: 1772704806480-49
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: user_id
+            baseTableName: reservation
+            constraintName: reservation_user_id_fkey
+            onDelete: NO ACTION
+            referencedColumnNames: id
+            referencedTableName: app_user
+  - changeSet:
+      id: 1772704806480-50
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: event_seat_id
+            baseTableName: ticket
+            constraintName: ticket_event_seat_id_fkey
+            onDelete: NO ACTION
+            referencedColumnNames: id
+            referencedTableName: event_seat
+  - changeSet:
+      id: 1772704806480-51
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: order_id
+            baseTableName: ticket
+            constraintName: ticket_order_id_fkey
+            onDelete: NO ACTION
+            referencedColumnNames: id
+            referencedTableName: customer_order
+  - changeSet:
+      id: 1772704806480-52
+      author: fedor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: user_id
+            baseTableName: ticket
+            constraintName: ticket_user_id_fkey
+            onDelete: NO ACTION
+            referencedColumnNames: id
+            referencedTableName: app_user
+
