@@ -1,6 +1,5 @@
 package com.seating.adapters.out.dto.user;
 
-import com.seating.adapters.out.persistence.entity.user.Role;
 import lombok.Data;
 
 import java.time.Instant;
@@ -13,7 +12,5 @@ public class UserDto {
     private LocalDate birthDay;
     private String email;
     private String phone;
-    private Role role;
-    private Instant createdAt;
 
 }
