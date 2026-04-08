@@ -11,6 +11,4 @@ public class PlaceDto {
     private String street;
     private String building;
     private String schemaRef;
-
-
 }
