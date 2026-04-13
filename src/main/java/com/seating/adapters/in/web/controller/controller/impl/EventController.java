@@ -1,11 +1,19 @@
 package com.seating.adapters.in.web.controller.controller.impl;
 
 import com.seating.adapters.in.web.controller.controller.interfaces.IEvent;
+import com.seating.adapters.out.dto.event.EventCreateDto;
 import com.seating.adapters.out.dto.event.EventDto;
 import com.seating.adapters.out.dto.event.EventForPagesDto;
+import com.seating.adapters.out.dto.event.EventPatchDto;
+import com.seating.adapters.out.persistence.mapper.EventCommandMapper;
+import com.seating.ports.in.command.CreateEventCommand;
+import com.seating.ports.in.command.EditEventCommand;
+import com.seating.ports.in.interfaces.CreateEventUseCase;
+import com.seating.ports.in.interfaces.EditEventUseCase;
 import com.seating.ports.in.interfaces.GetEventUseCase;
 import com.seating.ports.in.interfaces.GetEventsPageUseCase;
 import com.seating.ports.in.query.EventFilterQuery;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -14,10 +22,12 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.JpaSort;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import java.net.URI;
 import java.time.Instant;
 import java.util.Map;
 
@@ -28,6 +38,10 @@ public class EventController implements IEvent {
 
     private final GetEventsPageUseCase getEventsPageUseCase;
     private final GetEventUseCase getEventUseCase;
+    private final CreateEventUseCase createEventUseCase;
+    private final EventCommandMapper commandMapper;
+    private final EditEventUseCase editEventUseCase;
+
 
     private static final Map<String, String> SORT_FIELD_MAP = Map.of(
             "beginDate", "beginDate",
@@ -81,12 +95,39 @@ public class EventController implements IEvent {
     }
 
     @Override
-    public ResponseEntity<?> createEvent() {
-        return null;
+    public ResponseEntity<Map<String, String>> createEvent(
+            @RequestBody @Valid EventCreateDto dto,
+            @AuthenticationPrincipal Jwt jwt
+    ) {
+        String organizerId = jwt.getSubject();
+
+        CreateEventCommand command = commandMapper.toCommand(dto, organizerId);
+
+        String eventId = createEventUseCase.createEvent(command);
+
+        URI location = ServletUriComponentsBuilder
+                .fromCurrentRequest()
+                .path("/{id}")
+                .buildAndExpand(eventId)
+                .toUri();
+
+        return ResponseEntity
+                .created(location)
+                .body(Map.of("id", eventId));
     }
 
     @Override
-    public ResponseEntity<?> editEvent() {
-        return null;
+    @PatchMapping("/{eventId}")
+    public ResponseEntity<Void> editEvent(
+            @PathVariable String eventId,
+            @RequestBody @Valid EventPatchDto dto,
+            @AuthenticationPrincipal Jwt jwt
+    ) {
+        String requesterId = jwt.getSubject();
+
+        EditEventCommand command = commandMapper.toPatchCommand(dto, eventId, requesterId);
+        editEventUseCase.editEvent(command);
+
+        return ResponseEntity.noContent().build();   // 204 No Content
     }
 }

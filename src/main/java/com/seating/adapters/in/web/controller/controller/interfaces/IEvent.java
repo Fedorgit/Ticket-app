@@ -1,12 +1,14 @@
 package com.seating.adapters.in.web.controller.controller.interfaces;
 
+import com.seating.adapters.out.dto.event.EventCreateDto;
 import com.seating.adapters.out.dto.event.EventDto;
+import com.seating.adapters.out.dto.event.EventPatchDto;
+import jakarta.validation.Valid;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PatchMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.web.bind.annotation.*;
 
 import java.time.Instant;
 
@@ -28,10 +30,17 @@ public interface IEvent {
     );
 
     @PostMapping("/create")
-    public ResponseEntity<?> createEvent();
+    public ResponseEntity<?> createEvent(
+            @RequestBody @Valid EventCreateDto dto,
+            @AuthenticationPrincipal Jwt jwt
+    );
 
     @PatchMapping("/edit")
-    public ResponseEntity<?> editEvent();
+    public ResponseEntity<?> editEvent(
+            @PathVariable String eventId,
+            @RequestBody @Valid EventPatchDto dto,
+            @AuthenticationPrincipal Jwt jwt
+    );
 
 
 
