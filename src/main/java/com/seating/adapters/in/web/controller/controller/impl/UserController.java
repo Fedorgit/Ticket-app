@@ -1,13 +1,23 @@
 package com.seating.adapters.in.web.controller.controller.impl;
 
 import com.seating.adapters.in.web.controller.controller.interfaces.IUser;
+import com.seating.adapters.in.web.dto.UpdateUserRequest;
 import com.seating.adapters.out.dto.user.UserDto;
+import com.seating.ports.in.command.DeleteUserCommand;
+import com.seating.ports.in.command.GetUserCommand;
+import com.seating.ports.in.command.UpdateUserCommand;
 import com.seating.ports.in.interfaces.AuthUser;
+import com.seating.ports.in.interfaces.DeleteUserUseCase;
+import com.seating.ports.in.interfaces.GetUserUseCase;
+import com.seating.ports.in.interfaces.UpdateUserUseCase;
 import com.seating.security.dto.GoogleLoginRequest;
 import com.seating.security.dto.RefreshRequest;
 import com.seating.security.dto.TokenResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -16,70 +26,51 @@ import org.springframework.web.bind.annotation.*;
 public class UserController implements IUser {
 
     private final AuthUser authUser;
+    private final GetUserUseCase getUserUseCase;
+    private final UpdateUserUseCase updateUserUseCase;
+    private final DeleteUserUseCase deleteUserUseCase;
 
-    @PostMapping("/google")
+    @Override
     public TokenResponse loginWithGoogle(@RequestBody GoogleLoginRequest request) {
         return authUser.getAccessToken(request);
     }
 
-    @PostMapping("/refresh")
+    @Override
     public TokenResponse refresh(@RequestBody RefreshRequest request) {
         return authUser.getRefreshToken(request);
     }
 
-    @GetMapping("/guest")
-    public String hello(){
-        return "hello";
+    @Override
+    public ResponseEntity<UserDto> setUserInfo(@RequestBody UpdateUserRequest request,@AuthenticationPrincipal Jwt jwt) {
+        String userId = jwt.getSubject();
+
+        UpdateUserCommand command = new UpdateUserCommand(
+                userId,
+                request.getFirstName(),
+                request.getLastName(),
+                request.getBirthDay(),
+                request.getPhone()
+        );
+
+        return ResponseEntity.ok(updateUserUseCase.updateUser(command));
     }
 
     @Override
-    public ResponseEntity<UserDto> setUserInfo() {
-        return null;
-    }
+    public ResponseEntity<UserDto> getUser(@AuthenticationPrincipal Jwt jwt) {
+        String userId = jwt.getSubject();
 
-    @Override
-    public ResponseEntity<UserDto> getUser() {
-        return null;
+        GetUserCommand command = new GetUserCommand(userId);
+        return ResponseEntity.ok(getUserUseCase.getUser(command));
     }
 
     @Override
     public ResponseEntity<?> deleteUser() {
-        return null;
+        String userId = (String) SecurityContextHolder.getContext()
+                .getAuthentication()
+                .getPrincipal();
+
+        deleteUserUseCase.deleteUser(new DeleteUserCommand(userId));
+        return ResponseEntity.noContent().build();
     }
 
-    @Override
-    public ResponseEntity<?> login() {
-        return null;
-    }
-
-//    public String addUser(){
-//        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-//        if (authentication instanceof OAuth2AuthenticationToken token){
-//            OAuth2User oAuth2User = token.getPrincipal();
-//            if (oAuth2User!=null){
-//                Map<String, Object> attributes = oAuth2User.getAttributes();
-//                Optional<User> optionalUser = userRepository.findById((String) attributes.get("sub"));
-//                if (optionalUser.isEmpty()){
-//                    User user = new User();
-//                    user.setId((String) attributes.get("sub"));
-//                    user.setFirstName((String) attributes.get("given_name"));
-//                    user.setLastName((String) attributes.get("family_name"));
-//                    user.setEmail((String) attributes.get("email"));
-//                    user.setRole(new Role());
-//                    user.setBirthDay(LocalDate.now());
-//                    userRepository.save(user);
-//                }
-//                StringBuilder stringBuilder =new StringBuilder();
-//                attributes.forEach((s, o) -> {
-//                    stringBuilder
-//                            .append(s)
-//                            .append(":")
-//                            .append(o.toString())
-//                            .append("\n");
-//                });
-//                return "Hello" + stringBuilder.toString();
-//            }
-//        }
-//        return "NoToken";
-//    }
 }

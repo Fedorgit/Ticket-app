@@ -23,6 +23,7 @@ public interface EventCommandMapper {
     @Mapping(target = "eventId",     expression = "java(eventId)")
     @Mapping(target = "requesterId", expression = "java(requesterId)")
     EditEventCommand toPatchCommand(EventPatchDto dto,
-                                    @Context String eventId,
-                                    @Context String requesterId);
+                                    String eventId,
+                                    String requesterId);
+
 }

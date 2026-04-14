@@ -1,12 +1,8 @@
 package com.seating.adapters.in.web.controller.controller.interfaces;
 
 import com.seating.adapters.out.dto.organization.OrganizationDto;
-import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PatchMapping;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.*;
 
 public interface IOrganization {
 
@@ -15,11 +11,16 @@ public interface IOrganization {
             @RequestBody OrganizationDto organizationDto);
 
     @GetMapping("/profile")
-    public ResponseEntity<OrganizationDto> getOrganization();
+    public ResponseEntity<OrganizationDto> getOrganization(
+            @PathVariable String id
+    );
 
-    @PatchMapping("/edit")
-    public ResponseEntity<OrganizationDto> editOrganization();
+    @PatchMapping("/edit/{id}")
+    public ResponseEntity<OrganizationDto> editOrganization(
+            @PathVariable String id,
+            @RequestBody OrganizationDto organizationDto
+    );
 
-    @DeleteMapping("/delete")
-    public ResponseEntity<?> deleteOrganization();
+    @DeleteMapping("/delete/{id}")
+    public ResponseEntity<?> deleteOrganization(@PathVariable String id);
 }

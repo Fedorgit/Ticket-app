@@ -1,6 +1,5 @@
 package com.seating.domain.service;
 
-// package com.seating.application.service
 
 import com.seating.adapters.out.persistence.entity.event.Event;
 import com.seating.adapters.out.persistence.entity.event.EventStatus;

@@ -12,8 +12,8 @@ public class DomainConfig {
 
     private final JwtService jwtService;
 
-    @Bean
-    public UserService userService(){
-        return new UserService(jwtService);
-    }
+//    @Bean
+//    public UserService userService(){
+//        return new UserService(jwtService);
+//    }
 }
