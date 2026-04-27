@@ -1,13 +1,14 @@
 package com.seating.ports.in.command;
 
 
-import lombok.Builder;
-import lombok.Value;
+import lombok.*;
 
 import java.time.Instant;
 
 @Value
+@Setter
 @Builder
+
 public class EditEventCommand {
     String  eventId;
     String  requesterId;    // из JWT — для проверки прав
@@ -21,4 +22,5 @@ public class EditEventCommand {
     Instant salesEnd;
     String  status;
     Integer placeId;
+
 }

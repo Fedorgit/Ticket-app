@@ -10,4 +10,5 @@ public class UpdateUserRequest {
     private String lastName;
     private LocalDate birthDay;
     private String phone;
+    private String email;
 }

@@ -1,0 +1,14 @@
+# Собрать и запустить всё
+docker compose up --build
+
+# Запустить в фоне
+docker compose up --build -d
+
+# Остановить
+docker compose down
+
+# Остановить и удалить данные БД
+docker compose down -v
+
+# Посмотреть логи приложения
+docker compose logs -f app

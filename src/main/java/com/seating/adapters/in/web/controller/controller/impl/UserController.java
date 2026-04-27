@@ -1,20 +1,20 @@
 package com.seating.adapters.in.web.controller.controller.impl;
 
 import com.seating.adapters.in.web.controller.controller.interfaces.IUser;
+import com.seating.adapters.in.web.dto.ChooseRoleRequest;
 import com.seating.adapters.in.web.dto.UpdateUserRequest;
 import com.seating.adapters.out.dto.user.UserDto;
+import com.seating.ports.in.command.ChooseRoleCommand;
 import com.seating.ports.in.command.DeleteUserCommand;
 import com.seating.ports.in.command.GetUserCommand;
 import com.seating.ports.in.command.UpdateUserCommand;
-import com.seating.ports.in.interfaces.AuthUser;
-import com.seating.ports.in.interfaces.DeleteUserUseCase;
-import com.seating.ports.in.interfaces.GetUserUseCase;
-import com.seating.ports.in.interfaces.UpdateUserUseCase;
+import com.seating.ports.in.interfaces.*;
 import com.seating.security.dto.GoogleLoginRequest;
 import com.seating.security.dto.RefreshRequest;
 import com.seating.security.dto.TokenResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.jwt.Jwt;
@@ -29,6 +29,7 @@ public class UserController implements IUser {
     private final GetUserUseCase getUserUseCase;
     private final UpdateUserUseCase updateUserUseCase;
     private final DeleteUserUseCase deleteUserUseCase;
+    private final ChooseRoleUseCase chooseRoleUseCase;
 
     @Override
     public TokenResponse loginWithGoogle(@RequestBody GoogleLoginRequest request) {
@@ -50,6 +51,7 @@ public class UserController implements IUser {
                 request.getLastName(),
                 request.getBirthDay(),
                 request.getPhone()
+//                jwt.getClaim("email")
         );
 
         return ResponseEntity.ok(updateUserUseCase.updateUser(command));
@@ -73,4 +75,17 @@ public class UserController implements IUser {
         return ResponseEntity.noContent().build();
     }
 
+
+    @PatchMapping("/guest")
+    @PreAuthorize("hasAuthority('GUEST')")
+    public ResponseEntity<UserDto> chooseRole(
+            @AuthenticationPrincipal Jwt jwt,
+            @RequestBody ChooseRoleRequest request) {
+        return ResponseEntity.ok(chooseRoleUseCase.chooseRole(
+                ChooseRoleCommand.builder()
+                        .userId(jwt.getSubject())
+                        .roleName(request.getRoleName())
+                        .build()
+        ));
+    }
 }

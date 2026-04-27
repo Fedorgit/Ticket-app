@@ -7,6 +7,7 @@ import com.seating.adapters.out.dto.user.UserDto;
 import lombok.Data;
 
 import java.time.Instant;
+import java.util.List;
 
 @Data
 public class EventDto {
@@ -21,5 +22,5 @@ public class EventDto {
     private Instant salesEnd;
     private String status;
     private PlaceDto placeDto;
-
+    private List<EventSeatInfoDto> seats;
 }

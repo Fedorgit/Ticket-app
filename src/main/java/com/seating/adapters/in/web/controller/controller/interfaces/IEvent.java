@@ -42,5 +42,10 @@ public interface IEvent {
             @AuthenticationPrincipal Jwt jwt
     );
 
-
+    @PostMapping("/add-seats/{id}")
+    ResponseEntity<Void> addSeats(
+            @PathVariable String id,
+            @RequestBody com.seating.adapters.in.web.request.AddSeatsRequest request,
+            @AuthenticationPrincipal Jwt jwt
+    );
 }

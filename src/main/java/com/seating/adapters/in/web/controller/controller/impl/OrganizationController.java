@@ -12,6 +12,9 @@ import com.seating.ports.in.interfaces.GetOrganizationUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -28,13 +31,15 @@ public class OrganizationController implements IOrganization {
     private final DeleteOrganizationUseCase deleteOrganizationUseCase;
 
     @Override
-    public ResponseEntity<OrganizationDto> createOrganization(@RequestBody OrganizationDto organizationDto) {
+    @PreAuthorize("hasAllAuthorities({'ORGANIZER','ADMIN'})")
+    public ResponseEntity<OrganizationDto> createOrganization(@RequestBody OrganizationDto organizationDto,
+                                                              @AuthenticationPrincipal Jwt jwt) {
         CreateOrganizationCommand command = new CreateOrganizationCommand(
                 organizationDto.getName(),
                 organizationDto.getDescription()
         );
 
-        Organization organization = createOrganizationUseCase.createOrganization(command);
+        Organization organization = createOrganizationUseCase.createOrganization(command, jwt.getSubject());
 
         OrganizationDto responseDto = new OrganizationDto();
         responseDto.setName(organization.getName());
@@ -44,17 +49,18 @@ public class OrganizationController implements IOrganization {
     }
 
     @Override
-    public ResponseEntity<OrganizationDto> getOrganization(@PathVariable String id) {
-        Organization organization = getOrganizationUseCase.getOrganization(id);
+    public ResponseEntity<Organization> getOrganization( @AuthenticationPrincipal Jwt jwt) {
+        Organization organization = getOrganizationUseCase.getOrganization(jwt.getSubject());
 
         OrganizationDto responseDto = new OrganizationDto();
         responseDto.setName(organization.getName());
         responseDto.setDescription(organization.getDescription());
 
-        return ResponseEntity.ok(responseDto);
+        return ResponseEntity.ok(organization);
     }
 
     @Override
+    @PreAuthorize("hasAllAuthorities({'ORGANIZER','ADMIN'})")
     public ResponseEntity<OrganizationDto> editOrganization(@PathVariable String id,
                                                             @RequestBody OrganizationDto organizationDto) {
         EditOrganizationCommand command = new EditOrganizationCommand(
@@ -73,6 +79,7 @@ public class OrganizationController implements IOrganization {
     }
 
     @Override
+    @PreAuthorize("hasAllAuthorities({'ORGANIZER','ADMIN'})")
     public ResponseEntity<?> deleteOrganization(@PathVariable String id) {
         deleteOrganizationUseCase.deleteOrganization(id);
         return ResponseEntity.noContent().build();

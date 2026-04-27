@@ -6,12 +6,10 @@ import com.seating.adapters.out.dto.event.EventDto;
 import com.seating.adapters.out.dto.event.EventForPagesDto;
 import com.seating.adapters.out.dto.event.EventPatchDto;
 import com.seating.adapters.out.persistence.mapper.EventCommandMapper;
+import com.seating.ports.in.command.AddSeatsCommand;
 import com.seating.ports.in.command.CreateEventCommand;
 import com.seating.ports.in.command.EditEventCommand;
-import com.seating.ports.in.interfaces.CreateEventUseCase;
-import com.seating.ports.in.interfaces.EditEventUseCase;
-import com.seating.ports.in.interfaces.GetEventUseCase;
-import com.seating.ports.in.interfaces.GetEventsPageUseCase;
+import com.seating.ports.in.interfaces.*;
 import com.seating.ports.in.query.EventFilterQuery;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -22,6 +20,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.JpaSort;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
@@ -41,7 +40,7 @@ public class EventController implements IEvent {
     private final CreateEventUseCase createEventUseCase;
     private final EventCommandMapper commandMapper;
     private final EditEventUseCase editEventUseCase;
-
+    private final AddSeatsUseCase addSeatsUseCase;
 
     private static final Map<String, String> SORT_FIELD_MAP = Map.of(
             "beginDate", "beginDate",
@@ -128,6 +127,31 @@ public class EventController implements IEvent {
         EditEventCommand command = commandMapper.toPatchCommand(dto, eventId, requesterId);
         editEventUseCase.editEvent(command);
 
-        return ResponseEntity.noContent().build();   // 204 No Content
+        return ResponseEntity.noContent().build();
+    }
+
+    @Override
+    public ResponseEntity<Void> addSeats(
+            String id,
+            com.seating.adapters.in.web.request.AddSeatsRequest request,
+            @AuthenticationPrincipal Jwt jwt) {
+
+        addSeatsUseCase.addSeats(AddSeatsCommand.builder()
+                .eventId(id)
+                .requesterId(jwt.getSubject())
+                .seats(request.getSeats().stream()
+                        .map(item -> AddSeatsCommand.SeatItem.builder()
+                                .section(item.getSection())
+                                .rowNumber(item.getRowNumber())
+                                .seatNumber(item.getSeatNumber())
+                                .category(item.getCategory())
+                                .ticketType(item.getTicketType())
+                                .price(item.getPrice())
+                                .currency(item.getCurrency())
+                                .build())
+                        .toList())
+                .build());
+
+        return ResponseEntity.ok().build();
     }
 }

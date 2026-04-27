@@ -1,20 +1,24 @@
 package com.seating.adapters.out.dto.ticket;
 
-import com.seating.adapters.out.dto.event.EventSeatDto;
-import com.seating.adapters.out.dto.order.UserOrderDto;
-import com.seating.adapters.out.dto.user.UserDto;
 import lombok.Data;
-
+import java.math.BigDecimal;
 import java.time.Instant;
 
 @Data
 public class TicketDto {
-
-    private UserOrderDto order;
-    private EventSeatDto eventSeatDto;
-    private UserDto userDto;
-    private Instant issuedAt;
-    private Boolean isUsed;
-    private Instant usedAt;
-
+    private String    ticketId;
+    private String    eventId;
+    private String    eventName;
+    private Instant   eventBeginDate;
+    private String    placeName;
+    private String    placeCity;
+    private String    section;
+    private String    rowNumber;
+    private String    seatNumber;
+    private String    ticketType;
+    private BigDecimal price;
+    private String    currency;
+    private Instant   issuedAt;
+    private Boolean   isUsed;
+    private Instant   usedAt;
 }
